@@ -32,16 +32,6 @@ dependencies {
 
     implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
     implementation "dev.isxander:yet-another-config-lib:${project.yacl_version}"
-
-    localRuntime "net.litetex.mcm:dev-auth-neo:${project.dev_auth_neo}"
-}
-
-loom {
-    runs {
-        client {
-            getJvmArguments().add "-Ddevauth.enabled=1"
-        }
-    }
 }
 
 processResources {
