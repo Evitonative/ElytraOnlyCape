@@ -6,6 +6,8 @@ import org.jetbrains.annotations.NotNull;
 
 public enum ActiveEnvironment implements ConfigEnum<ActiveEnvironment> {
     ANY,
+    LAN,
+    LAN_HOST,
     SINGLEPLAYER,
     NONE;
 
@@ -15,7 +17,8 @@ public enum ActiveEnvironment implements ConfigEnum<ActiveEnvironment> {
 
         ChatFormatting style = switch (this) {
             case ANY -> ChatFormatting.GREEN;
-            case SINGLEPLAYER -> ChatFormatting.YELLOW;
+            case LAN -> ChatFormatting.YELLOW;
+            case LAN_HOST, SINGLEPLAYER -> ChatFormatting.GOLD;
             case NONE -> ChatFormatting.RED;
         };
 

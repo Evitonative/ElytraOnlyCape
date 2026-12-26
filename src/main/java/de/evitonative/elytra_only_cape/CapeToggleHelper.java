@@ -43,34 +43,43 @@ public class CapeToggleHelper {
     public static boolean isModActiveInEnvironment() {
         ActiveEnvironment env = ModConfig.instance.modActiveEnvironment;
 
-        if (env == ActiveEnvironment.NONE)
-            return false;
-
         Minecraft minecraft = Minecraft.getInstance();
 
         boolean isInMenu = minecraft.player == null;
         if (isInMenu) return false;
-        if (isSingleplayer(minecraft)) return true;
-        if (env == ActiveEnvironment.SINGLEPLAYER) return false;
 
-        ServerData currentServer = minecraft.getCurrentServer();
-        if (currentServer == null) return false; // this should be impossible, but make the linter happy
+        if (env == null) env = ActiveEnvironment.ANY;
+        return switch (env) {
+            case NONE -> false;
+            case SINGLEPLAYER -> {
+                IntegratedServer singleplayerServer = minecraft.getSingleplayerServer();
+                yield singleplayerServer != null && !singleplayerServer.isPublished();
+            }
+            case LAN_HOST -> isPublishedSingleplayer(minecraft);
+            case LAN -> {
+                if (isPublishedSingleplayer(minecraft)) yield true;
+                ServerData currentServer = minecraft.getCurrentServer();
+                yield currentServer != null && currentServer.isLan();
+            }
+            case ANY -> {
+                if (minecraft.getSingleplayerServer() != null) yield true;
 
-        String currentIp = currentServer.ip.toLowerCase();
+                ServerData currentServer = minecraft.getCurrentServer();
+                if (currentServer == null) yield false;
 
-        if (ModConfig.instance.serverBlacklist.stream()
-                .anyMatch(ip -> ip.toLowerCase().equals(currentIp))) return false;
+                if (ModConfig.instance.whitelistRealms && currentServer.isRealm()) yield true;
 
-        if (!ModConfig.instance.serverWhitelistEnabled) return true;
+                String currentIp = currentServer.ip.toLowerCase();
+                if (ModConfig.instance.serverBlacklist.stream().anyMatch(ip -> ip.toLowerCase().equals(currentIp))) yield false;
 
-        if (ModConfig.instance.whitelistRealms && currentServer.isRealm()) return true;
-
-        return ModConfig.instance.serverWhitelist.stream()
-                .anyMatch(ip -> ip.toLowerCase().equals(currentIp));
+                if (!ModConfig.instance.serverWhitelistEnabled) yield true;
+                yield ModConfig.instance.serverWhitelist.stream().anyMatch(ip -> ip.toLowerCase().equals(currentIp));
+            }
+        };
     }
 
-    public static boolean isSingleplayer(Minecraft minecraft) {
+    private static boolean isPublishedSingleplayer(Minecraft minecraft) {
         IntegratedServer singleplayerServer = minecraft.getSingleplayerServer();
-        return singleplayerServer != null && !singleplayerServer.isPublished();
+        return singleplayerServer != null && singleplayerServer.isPublished();
     }
 }

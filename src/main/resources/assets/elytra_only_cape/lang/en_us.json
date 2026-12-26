@@ -6,6 +6,8 @@
   "elytra_only_cape.config.mode_mode.title": "Mod Enabled",
   "elytra_only_cape.config.mode_mode.description": "When should the cape be automatically changed?",
   "elytra_only_cape.config.mode_mode.option.any": "Always",
+  "elytra_only_cape.config.mode_mode.option.lan": "LAN Worlds + Singleplayer Only",
+  "elytra_only_cape.config.mode_mode.option.lan_host": "LAN Worlds (Host) + Singleplayer Only",
   "elytra_only_cape.config.mode_mode.option.singleplayer": "Singleplayer Only",
   "elytra_only_cape.config.mode_mode.option.none": "Never",
   "elytra_only_cape.config.invert.title": "Invert Behaviour",
