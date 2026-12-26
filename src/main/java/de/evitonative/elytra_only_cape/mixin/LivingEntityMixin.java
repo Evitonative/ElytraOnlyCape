@@ -16,13 +16,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class LivingEntityMixin {
     @Inject(method = "onEquipItem", at = @At("HEAD"))
     private void onEquip(EquipmentSlot slot, ItemStack oldStack, ItemStack stack, CallbackInfo ci) {
-        LivingEntity entity = (LivingEntity) (Object) this;
+        LivingEntity player = (LivingEntity) (Object) this;
 
-        if (!(entity instanceof Player)) return;
+        if (!(player instanceof Player)) return;
 
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null) return;
-        if (!minecraft.player.getUUID().equals(entity.getUUID())) return;
+        if (!minecraft.player.getUUID().equals(player.getUUID())) return;
 
         if (slot != EquipmentSlot.CHEST) return;
 

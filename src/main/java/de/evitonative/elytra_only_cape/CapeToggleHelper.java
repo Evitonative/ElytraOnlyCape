@@ -7,9 +7,20 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.server.IntegratedServer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.PlayerModelPart;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 public class CapeToggleHelper {
+    public static void updateCapeVisibility(Player player) {
+        if (player == null) return;
+        ItemStack chestItem = player.getItemBySlot(EquipmentSlot.CHEST);
+        boolean elytraIsEquipped = chestItem.is(Items.ELYTRA);
+        updateCapeVisibility(elytraIsEquipped);
+    }
+
     public static void updateCapeVisibility(boolean elytraIsEquipped) {
         if (fallbackHandling()) return;
 
@@ -18,17 +29,20 @@ public class CapeToggleHelper {
     }
 
     public static void updateCapeVisibilityUnchecked(boolean newVisibility) {
-        Minecraft minecraft = Minecraft.getInstance();
-        Options options = minecraft.options;
+        Minecraft.getInstance().execute(() -> {
+            Minecraft minecraft = Minecraft.getInstance();
+            Options options = minecraft.options;
 
-        boolean previousCapeVisibility = options.isModelPartEnabled(PlayerModelPart.CAPE);
-        if (previousCapeVisibility != newVisibility) {
-            options.setModelPart(PlayerModelPart.CAPE, newVisibility);
-            options.broadcastOptions();
-        }
+            boolean previousCapeVisibility = options.isModelPartEnabled(PlayerModelPart.CAPE);
+            if (previousCapeVisibility != newVisibility) {
+                options.setModelPart(PlayerModelPart.CAPE, newVisibility);
+                options.broadcastOptions();
+            }
+
+        });
     }
 
-    /// @return false if the cape should be enabled by the normal logic, if false the fallback cape was enabled if required
+    /// @return false if the cape should be enabled by the normal logic, if true the fallback cape was enabled if required
     public static boolean fallbackHandling() {
         if (isModActiveInEnvironment()) return false;
 
