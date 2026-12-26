@@ -4,7 +4,11 @@ import com.llamalad7.mixinextras.sugar.Local;
 import de.evitonative.elytra_only_cape.CapeToggleHelper;
 import de.evitonative.elytra_only_cape.config.FallbackMode;
 import de.evitonative.elytra_only_cape.config.ModConfig;
+import de.evitonative.elytra_only_cape.config.YaclScreenBuilder;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.options.SkinCustomizationScreen;
 import net.minecraft.network.chat.Component;
@@ -35,14 +39,26 @@ public class SkinCustomizationScreenMixin {
         if (part != PlayerModelPart.CAPE) return;
 
         if (ModConfig.instance.alwaysShowVanillaButton) return;
-        if (ModConfig.instance.fallbackMode == FallbackMode.KEEP && !CapeToggleHelper.isModActiveInEnvironment()) return;
+        if (ModConfig.instance.fallbackMode == FallbackMode.KEEP && !CapeToggleHelper.isModActiveInEnvironment())
+            return;
 
-        AbstractWidget widget = widgets.getLast();
-        widget.active = false;
-        widget.setTooltip(
-            Tooltip.create(
-                    Component.translatable("elytra_only_cape.vanilla_button.tooltip")
-            )
-        );
+        if (!FabricLoader.getInstance().isModLoaded("yet_another_config_lib_v3")) {
+            AbstractWidget widget = widgets.getLast();
+            widget.active = false;
+            widget.setTooltip(
+                    Tooltip.create(Component.translatable("elytra_only_cape.vanilla_button.tooltip"))
+            );
+            return;
+        }
+
+        SkinCustomizationScreen skinCustomizationScreen = (SkinCustomizationScreen) (Object) this;
+
+        Button newButton = Button.builder(
+                        Component.translatable("elytra_only_cape.vanilla_button.replacement"),
+                        _ -> Minecraft.getInstance().setScreenAndShow(YaclScreenBuilder.createScreen(skinCustomizationScreen)))
+                .build();
+
+        widgets.removeLast();
+        widgets.add(newButton);
     }
 }
