@@ -2,10 +2,10 @@ package de.evitonative.elytra_only_cape.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import de.evitonative.elytra_only_cape.CapeToggleHelper;
+import de.evitonative.elytra_only_cape.SharedHelpers;
 import de.evitonative.elytra_only_cape.config.FallbackMode;
 import de.evitonative.elytra_only_cape.config.ModConfig;
 import de.evitonative.elytra_only_cape.config.YaclScreenBuilder;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
@@ -42,7 +42,7 @@ public class SkinCustomizationScreenMixin {
         if (ModConfig.instance.fallbackMode == FallbackMode.KEEP && !CapeToggleHelper.isModActiveInEnvironment())
             return;
 
-        if (!FabricLoader.getInstance().isModLoaded("yet_another_config_lib_v3")) {
+        if (!SharedHelpers.yaclLoaded()) {
             AbstractWidget widget = widgets.getLast();
             widget.active = false;
             widget.setTooltip(

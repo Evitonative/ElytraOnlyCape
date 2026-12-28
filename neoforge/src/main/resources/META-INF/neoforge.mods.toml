@@ -1,0 +1,38 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+issueTrackerURL = "https://github.com/Evitonative/ElytraOnlyCape/issues"
+license = "${license}"
+
+[[mods]]
+modId = "${id}"
+version = "${version}"
+displayName = "${name}"
+authors = "${author}"
+displayURL = "${url_homepage}"
+description = "${description}"
+iconFile = "icon.png"
+
+[[dependencies.${id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${loader_version},)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.${id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${id}]]
+modId = "yet_another_config_lib_v3"
+type = "optional"
+reason = "Config screen"
+versionRange = "[${yacl_version},)"
+side = "CLIENT"
+referralUrl = "https://modrinth.com/mod/yacl"
+
+[[mixins]]
+config = "elytra_only_cape.mixins.json"

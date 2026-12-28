@@ -3,7 +3,7 @@ package de.evitonative.elytra_only_cape.config;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import de.evitonative.elytra_only_cape.ElytraOnlyCape;
-import net.fabricmc.loader.api.FabricLoader;
+import de.evitonative.elytra_only_cape.SharedHelpers;
 
 import java.io.*;
 import java.util.LinkedList;
@@ -11,7 +11,7 @@ import java.util.List;
 
 public class ModConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final File CONFIG_FILE = FabricLoader.getInstance().getConfigDir().resolve("elytra_only_cape.json").toFile();
+    private static final File CONFIG_FILE = SharedHelpers.getConfigDirectory().resolve("elytra_only_cape.json").toFile();
 
     // Config
     public ActiveEnvironment modActiveEnvironment = ActiveEnvironment.ANY;

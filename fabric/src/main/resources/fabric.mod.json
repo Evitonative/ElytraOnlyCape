@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
-  "id": "elytra_only_cape",
+  "id": "${id}",
   "version": "${version}",
-  "name": "Elytra Only Cape",
-  "description": "Only show your cape when wearing an elytra.",
+  "name": "${name}",
+  "description": "${description}.",
   "authors": [
     {
-      "name": "Evitonative"
+      "name": "${author}"
     }
   ],
   "contact": {
-    "homepage": "https://modrinth.com/project/elytra-only-cape",
-    "sources": "https://github.com/evitonative/ElytraOnlyCape",
-    "issues": "https://github.com/evitonative/ElytraOnlyCape/issues"
+    "homepage": "${url_homepage}",
+    "sources": "${url_sources}",
+    "issues": "${url_issues}"
   },
   "icon": "icon.png",
-  "license": "GPL-3.0",
+  "license": "${license}",
   "environment": "client",
   "entrypoints": {
     "main" : [
-      "de.evitonative.elytra_only_cape.ElytraOnlyCape"
+      "de.evitonative.elytra_only_cape.fabric.ElytraOnlyCapeFabric"
     ],
     "modmenu": [
-      "de.evitonative.elytra_only_cape.config.ModMenuIntegration"
+      "de.evitonative.elytra_only_cape.fabric.config.ModMenuIntegration"
     ]
   },
   "mixins": [
