@@ -39,7 +39,9 @@ public class SkinCustomizationScreenMixin {
         if (part != PlayerModelPart.CAPE) return;
 
         if (ModConfig.instance.alwaysShowVanillaButton) return;
-        if (ModConfig.instance.fallbackMode == FallbackMode.KEEP && !CapeToggleHelper.isModActiveInEnvironment())
+        if (ModConfig.instance.fallbackMode == FallbackMode.KEEP
+                && !CapeToggleHelper.isModActiveInEnvironment()
+                && Minecraft.getInstance().player != null)
             return;
 
         if (!SharedHelpers.yaclLoaded()) {

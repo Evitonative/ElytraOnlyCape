@@ -38,7 +38,6 @@ public class CapeToggleHelper {
                 options.setModelPart(PlayerModelPart.CAPE, newVisibility);
                 options.broadcastOptions();
             }
-
         });
     }
 
