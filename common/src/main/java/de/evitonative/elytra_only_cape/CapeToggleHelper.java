@@ -34,10 +34,12 @@ public class CapeToggleHelper {
             Options options = minecraft.options;
 
             boolean previousCapeVisibility = options.isModelPartEnabled(PlayerModelPart.CAPE);
-            if (previousCapeVisibility != newVisibility) {
-                options.setModelPart(PlayerModelPart.CAPE, newVisibility);
-                options.broadcastOptions();
-            }
+
+            if (previousCapeVisibility == newVisibility) return;
+
+            options.setModelPart(PlayerModelPart.CAPE, newVisibility);
+            options.broadcastOptions();
+            ElytraOnlyCape.LOGGER.info("Changed cape visibility to {}", newVisibility);
         });
     }
 

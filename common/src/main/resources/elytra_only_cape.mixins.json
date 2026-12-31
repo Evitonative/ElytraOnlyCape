@@ -4,10 +4,9 @@
   "package": "de.evitonative.elytra_only_cape.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "LivingEntityMixin"
+    "InventoryMixin"
   ],
   "client": [
-    "ClientPacketListenerMixin",
     "IntegratedServerMixin",
     "SkinCustomizationScreenMixin"
   ],
